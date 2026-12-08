@@ -1,0 +1,41 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Linterna",
+      "hasCanvas": false,
+      "bodyTextLen": 376,
+      "bodyTextHash": "917524aa02bb96ca1c3b3d8a93ac0c34fde6981d890ff10be63edb6177779641",
+      "bodyTextPrefix": "Linterna Salvo neste aparelho ESTÚDIO Roteiros Novo roteiro Estú",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Linterna",
+      "hasCanvas": false,
+      "bodyTextLen": 376,
+      "bodyTextHash": "917524aa02bb96ca1c3b3d8a93ac0c34fde6981d890ff10be63edb6177779641",
+      "bodyTextPrefix": "Linterna Salvo neste aparelho ESTÚDIO Roteiros Novo roteiro Estú",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "desktop: body text changed (57 -> 376 chars, hash mismatch)",
+    "mobile: body text changed (57 -> 376 chars, hash mismatch)"
+  ]
+}

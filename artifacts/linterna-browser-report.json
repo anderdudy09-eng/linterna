@@ -1,0 +1,69 @@
+{
+  "pages": [
+    "duas abas: criar e apagar sincronizou",
+    "reload e backup guardaram o roteiro"
+  ],
+  "fps": [
+    {
+      "fps": 30,
+      "words": 2000,
+      "pxPerSec": 43,
+      "fullSeconds": 671
+    },
+    {
+      "fps": 60,
+      "words": 2000,
+      "pxPerSec": 43,
+      "fullSeconds": 671
+    },
+    {
+      "fps": 120,
+      "words": 2000,
+      "pxPerSec": 43,
+      "fullSeconds": 671
+    }
+  ],
+  "pause": {
+    "samples": [
+      16,
+      29,
+      43,
+      56,
+      70,
+      83,
+      96,
+      109,
+      122,
+      123,
+      123,
+      123,
+      123,
+      123,
+      123,
+      123,
+      123,
+      123,
+      123,
+      123,
+      124,
+      137,
+      151,
+      164
+    ],
+    "stalled": 10
+  },
+  "mirror": {
+    "ok": true,
+    "distance": 10,
+    "word": "Segue",
+    "lineY": 267,
+    "wordTop": 277,
+    "wordBottom": 335
+  },
+  "record": {
+    "size": 53922,
+    "type": "video/webm;codecs=vp9,opus"
+  },
+  "recovery": "botão de recuperação visível",
+  "limit": "aviso de 40 takes"
+}

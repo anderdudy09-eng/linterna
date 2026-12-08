@@ -1,0 +1,12 @@
+node_modules/
+.output/
+dist/
+.vercel/
+.tanstack/
+.vite/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.data/

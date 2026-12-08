@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Linterna",
+      "hasCanvas": false,
+      "bodyTextLen": 57,
+      "bodyTextHash": "c67db723cb8839c9c2e776dcc86e30143d5fc6d2916a7f8eea583e82230b0838",
+      "bodyTextPrefix": "Linterna Salvo neste aparelho Linterna Abrindo o estúdio…",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Linterna",
+      "hasCanvas": false,
+      "bodyTextLen": 57,
+      "bodyTextHash": "c67db723cb8839c9c2e776dcc86e30143d5fc6d2916a7f8eea583e82230b0838",
+      "bodyTextPrefix": "Linterna Salvo neste aparelho Linterna Abrindo o estúdio…",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

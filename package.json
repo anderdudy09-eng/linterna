@@ -1,0 +1,72 @@
+{
+  "name": "app-builder-workspace",
+  "private": true,
+  "sideEffects": false,
+  "type": "module",
+  "overrides": {
+    "nf3": "0.3.17"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env ./node_modules/vite/bin/vite.js dev --host 0.0.0.0 --port 8080",
+    "build": "node --env-file-if-exists=.env ./node_modules/vite/bin/vite.js build && npm run db:migrate",
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "build:dev": "node --env-file-if-exists=.env ./node_modules/vite/bin/vite.js build --mode development",
+    "preview": "node --env-file-if-exists=.env ./node_modules/vite/bin/vite.js preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test scripts/migration-plan.test.mjs scripts/setup-lib.test.mjs && node --experimental-strip-types --test src/lib/auth/messages.test.ts src/lib/linterna/ai-gemini.test.ts src/lib/linterna/voice.test.ts src/lib/linterna/voice-follow.test.ts src/lib/linterna/net-guard.test.ts src/lib/linterna/text-voice.test.ts src/lib/linterna/quota.test.ts src/lib/linterna/quota-db.test.ts src/lib/linterna/persist.test.ts src/lib/linterna/roll.test.ts src/lib/linterna/backup.test.ts",
+    "test:flow": "node --test scripts/linterna-flow.test.mjs",
+    "test:harness": "node tests-harness/run.mjs",
+    "test:e2e": "node scripts/linterna-e2e.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test:auth": "node scripts/auth-e2e.mjs",
+    "gen:secret": "node scripts/gen-secret.mjs",
+    "setup": "node scripts/setup.mjs",
+    "doctor": "node scripts/setup.mjs --check"
+  },
+  "dependencies": {
+    "@better-auth/passkey": "^1.7.29",
+    "@electric-sql/pglite": "^0.5.4",
+    "@tailwindcss/vite": "^4.3.0",
+    "@tanstack/react-router": "^1.170.0",
+    "@tanstack/react-start": "^1.168.60",
+    "@tanstack/router-plugin": "^1.168.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "better-auth": "^1.7.29",
+    "clsx": "^2.1.1",
+    "lightningcss": "^1.28.0",
+    "lucide-react": "^0.510.0",
+    "mammoth": "^1.13.0",
+    "nitro": "3.0.260610-beta",
+    "pg": "^8.16.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss": "^4.3.0",
+    "tw-animate-css": "^1.3.4",
+    "typescript": "^5.7.0",
+    "unpdf": "^1.9.1",
+    "vite": "^8.2.0",
+    "zod": "^4.4.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@types/node": "^22.16.5",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.20.0",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-prettier": "^5.2.6",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^15.15.0",
+    "playwright": "^1.62.0",
+    "prettier": "^3.4.0",
+    "typescript-eslint": "^8.56.1"
+  },
+  "engines": {
+    "node": ">=22.9"
+  }
+}

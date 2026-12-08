@@ -1,0 +1,251 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans", "Segoe UI", sans-serif;
+  --font-prompt: "Lexend", "Segoe UI", sans-serif;
+  --color-bg: #07080b;
+  --color-surface: #12141a;
+  --color-surface-2: #1c1f28;
+  --color-fg: #f7f4ee;
+  --color-muted: #9aa3b2;
+  --color-line: #2a3140;
+  --color-amber: #f5b423;
+  --color-amber-2: #ffc44d;
+  --color-ink: #1a1206;
+  --color-rec: #e5484d;
+  --color-on-rec: #fff7f6;
+  --color-ok: #3cbf8a;
+  --color-paper: #f4efe4;
+  --color-paper-ink: #1c1612;
+  --color-amber-dim: #1a1208;
+  --color-amber-fg: #ffd7a1;
+  --color-hc: #000000;
+  --color-hc-fg: #ffffff;
+  --radius-lg: 0.875rem;
+  --radius-btn: 0.5625rem;
+  --color-rec-fg: #ff7b80;
+}
+
+@layer base {
+  :root {
+    /* Sistema de botoes: um unico lugar para altura, area de toque e icone. */
+    --btn-h: 2.25rem;
+    --btn-h-sm: 2rem;
+    --btn-hit: 2.75rem;
+    --btn-icon: 1rem;
+    --color-focus: var(--color-amber-2);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  label.btn {
+    cursor: pointer;
+  }
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+  :where(button, [role="button"], [role="switch"], summary, a[href]):focus-visible,
+  label.btn:has(input:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  textarea,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer components {
+  .btn {
+    --btn-fg: var(--color-fg);
+    --btn-bg: transparent;
+    --btn-bd: transparent;
+    --btn-spin: var(--color-fg);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-height: var(--btn-h);
+    padding: 0.4375rem 0.75rem;
+    border-radius: var(--radius-btn);
+    border: 1px solid var(--btn-bd);
+    background-color: var(--btn-bg);
+    color: var(--btn-fg);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    letter-spacing: 0.005em;
+    text-align: center;
+    overflow-wrap: anywhere;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  .btn > svg {
+    width: var(--btn-icon);
+    height: var(--btn-icon);
+    flex: none;
+  }
+  .btn:disabled:not([aria-busy="true"]) {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* PRIMARY: acao principal da tela. Use com parcimonia. */
+  .btn-primary {
+    --btn-bg: var(--color-amber);
+    --btn-fg: var(--color-ink);
+    --btn-spin: var(--color-ink);
+  }
+  .btn-primary:hover:not(:disabled) {
+    --btn-bg: var(--color-amber-2);
+  }
+  .btn-primary:active:not(:disabled) {
+    --btn-bg: color-mix(in oklab, var(--color-amber) 86%, black);
+  }
+
+  /* SECONDARY: acoes auxiliares. */
+  .btn-secondary {
+    --btn-bg: var(--color-surface-2);
+    --btn-bd: var(--color-line);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    --btn-bg: color-mix(in oklab, var(--color-surface-2) 90%, white);
+    --btn-bd: color-mix(in oklab, var(--color-line) 55%, var(--color-muted));
+  }
+  .btn-secondary:active:not(:disabled) {
+    --btn-bg: color-mix(in oklab, var(--color-surface-2) 80%, black);
+  }
+
+  /* GHOST: baixa prioridade. Cores tematizaveis para fundos claros (Palco "Papel"). */
+  .btn-ghost {
+    --btn-fg: var(--btn-ghost-fg, var(--color-muted));
+  }
+  .btn-ghost:hover:not(:disabled) {
+    --btn-bg: var(--btn-ghost-hover-bg, var(--color-surface-2));
+    --btn-fg: var(--btn-ghost-hover-fg, var(--color-fg));
+  }
+  .btn-ghost:active:not(:disabled) {
+    --btn-bg: color-mix(in oklab, var(--btn-ghost-hover-bg, var(--color-surface-2)) 80%, black);
+  }
+
+  /* DESTRUCTIVE: so para exclusao/irreversivel. Suave, sem gritar. */
+  .btn-destructive {
+    --btn-fg: var(--color-rec-fg);
+    --btn-bg: color-mix(in oklab, var(--color-rec) 14%, transparent);
+    --btn-bd: color-mix(in oklab, var(--color-rec) 50%, transparent);
+    --btn-spin: var(--color-rec-fg);
+  }
+  .btn-destructive:hover:not(:disabled) {
+    --btn-bg: color-mix(in oklab, var(--color-rec) 24%, transparent);
+    --btn-bd: color-mix(in oklab, var(--color-rec) 75%, transparent);
+  }
+
+  /* Estado selecionado/ativo: nunca usa o amarelo cheio (reservado ao PRIMARY). */
+  .btn:is([aria-pressed="true"], [aria-current="true"], [aria-expanded="true"]):not(
+      .btn-primary,
+      .btn-destructive
+    ) {
+    --btn-bg: color-mix(in oklab, var(--color-amber) 14%, var(--color-surface-2));
+    --btn-bd: color-mix(in oklab, var(--color-amber) 45%, transparent);
+    --btn-fg: var(--color-amber-2);
+  }
+
+  /* Tamanhos: compacto (chrome denso) e quadrado (so icone). */
+  .btn-sm {
+    --btn-h: var(--btn-h-sm);
+    padding: 0.3125rem 0.625rem;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    border-radius: 0.5rem;
+  }
+  .btn-icon {
+    width: var(--btn-h);
+    padding: 0;
+  }
+
+  /* Loading: o rotulo continua ocupando o espaco, entao a largura nao muda. */
+  .btn[aria-busy="true"] {
+    color: transparent;
+    pointer-events: none;
+  }
+  .btn[aria-busy="true"] > * {
+    visibility: hidden;
+  }
+  .btn[aria-busy="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: var(--btn-icon);
+    height: var(--btn-icon);
+    border-radius: 9999px;
+    border: 2px solid color-mix(in oklab, var(--btn-spin) 30%, transparent);
+    border-top-color: var(--btn-spin);
+    animation: btn-spin 700ms linear infinite;
+  }
+
+  /* Toque: o visual fica compacto, a area clicavel sobe para 44px. */
+  @media (pointer: coarse) {
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block: calc((var(--btn-h) - 2px - var(--btn-hit)) / 2);
+    }
+    .btn-icon::before {
+      inset-inline: calc((var(--btn-h) - 2px - var(--btn-hit)) / 2);
+    }
+  }
+  .field {
+    width: 100%;
+    min-height: var(--btn-h);
+    border-radius: var(--radius-btn);
+    border: 1px solid var(--color-line);
+    background: var(--color-bg);
+    padding-inline: 0.875rem;
+    outline: none;
+  }
+  .field:focus {
+    border-color: var(--color-amber);
+  }
+  .prompt-word {
+    margin: 0 0.28em 0 0;
+    padding: 0 0.12em;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    border-radius: 0.35rem;
+  }
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+  .btn[aria-busy="true"]::after {
+    animation: none;
+  }
+}
